@@ -106,7 +106,6 @@ export const downloadManifestExtensionForHost = async (
     pluginPackage = {
       pluginId: manifest.id,
       version: manifest.version,
-      manifestJson: manifestText,
       mainJs,
       stylesCss,
       checksums: {

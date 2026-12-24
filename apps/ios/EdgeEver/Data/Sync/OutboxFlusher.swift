@@ -79,19 +79,17 @@ actor OutboxFlusher {
         switch item.kind {
         case .memoCreate:
             let payload = try item.createPayload()
-            let localContentJson = Self.parseContentJson(payload.contentJson)
             var memo = try await client.createMemo(
                 notebookId: payload.notebookId,
                 title: payload.title,
                 contentMarkdown: payload.contentMarkdown,
-                contentJson: localContentJson,
                 tags: payload.tags,
                 createdAt: payload.createdAt,
                 updatedAt: item.updatedAt
             )
-            // Keep local TipTap JSON on the mirror as a compatibility fallback for
-            // older servers that still build contentJson from markdown only.
-            if let local = localContentJson {
+            // Create API builds contentJson from markdown only — image width is lost.
+            // Keep local TipTap JSON (with width) on the mirror for detail/edit display.
+            if let local = Self.parseContentJson(payload.contentJson) {
                 memo.contentJson = local
             }
             return memo
@@ -207,17 +205,16 @@ actor OutboxFlusher {
     }
 
     private func recreateMemoFromUpdate(payload: MemoUpdatePayload) async throws -> MemoDetail {
-        let localContentJson = Self.parseContentJson(payload.contentJson)
         var memo = try await client.createMemo(
             notebookId: payload.notebookId,
             title: payload.title,
             contentMarkdown: payload.contentMarkdown,
-            contentJson: localContentJson,
             tags: payload.tags
         )
-        // Keep local TipTap JSON on the mirror as a compatibility fallback for
-        // older servers that still build contentJson from markdown only.
-        if let local = localContentJson {
+        // Create API only accepts markdown (drops image width). Prefer local TipTap JSON
+        // for the mirror so detail/edit still show the size the user set until a later
+        // contentJson update lands on the server.
+        if let local = Self.parseContentJson(payload.contentJson) {
             memo.contentJson = local
         }
         return memo

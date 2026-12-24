@@ -104,17 +104,6 @@ export function createResourceLoader(post: PostBridgeMessage) {
     });
   };
 
-  const requestVideoThumbnail = (targetJson: string): Promise<string | null> => {
-    return new Promise((resolve) => {
-      const requestId = `vt${++resourceSeq}`;
-      resourceResolvers.set(requestId, resolve);
-      post({ type: "loadVideoThumbnail", requestId, targetJson });
-      setTimeout(() => {
-        if (resourceResolvers.delete(requestId)) resolve(null);
-      }, 15_000);
-    });
-  };
-
   const resolveResource = (requestId: string, dataUrl: string | null) => {
     const resolver = resourceResolvers.get(requestId);
     if (resolver) {
@@ -143,5 +132,5 @@ export function createResourceLoader(post: PostBridgeMessage) {
     );
   };
 
-  return { requestResource, requestVideoThumbnail, resolveResource, hydrateProtectedImages };
+  return { requestResource, resolveResource, hydrateProtectedImages };
 }

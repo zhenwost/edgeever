@@ -1,6 +1,6 @@
 export const noteImportEs = {
   "destinationLoadFailed": "No se pudieron cargar los cuadernos de destino.",
-  "importNotes": "Importar desde archivos o apps",
+  "importNotes": "Importar notas",
   "sourceType": "Origen",
   "fileSources": "Archivos locales",
   "appSources": "Aplicaciones de notas",

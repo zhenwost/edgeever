@@ -31,7 +31,6 @@ import {
   type MobileResourceTransferHooks,
 } from "../lib/mobile-attachments";
 import { formatMobileCopy, getMobileCatalog, localizeUntitledMemoTitle, useMobileLocale } from "../lib/mobile-locale";
-import { loadMobileVideoThumbnailDataUrl } from "../lib/mobile-video-thumbnail";
 import {
   createOnceProtectedResourceFailureNotifier,
   loadProtectedResourceDataUrl,
@@ -285,13 +284,6 @@ export const MemoDetailModal = ({
       token: session?.token,
     });
   }, [client, imageLoadFailureNotifier, session?.baseUrl, session?.token]);
-
-  const loadViewerVideoThumbnail = useCallback((targetJson: string) => {
-    return loadMobileVideoThumbnailDataUrl(client, targetJson, {
-      baseUrl: session?.baseUrl ?? baseUrl,
-      token: session?.token,
-    });
-  }, [baseUrl, client, session?.baseUrl, session?.token]);
 
   const onResourcePress = useCallback(async (targetJson: string) => {
     const target = parseMobileResourceTargetJson(targetJson);
@@ -582,7 +574,7 @@ export const MemoDetailModal = ({
                     onAiRequest={isEditing ? editor.requestSelectionAi : undefined}
                     onChange={isEditing ? editor.persistDraft : undefined}
                     onImagePreview={isEditing ? undefined : onImagePreview}
-                    onVideoPreview={onVideoPreview}
+                    onVideoPreview={isEditing ? undefined : onVideoPreview}
                     previewImageLabel={getMobileCatalog(resolvedLocale).editor.previewImage}
                     onDoublePress={isEditing || locksRichTextEdit || memo.isDeleted ? undefined : async (targetJson) => {
                       beginEditorStartup();
@@ -595,7 +587,6 @@ export const MemoDetailModal = ({
                     tapToEdit={Boolean(tapBodyToEditEnabled) && !isEditing && !locksRichTextEdit && !memo.isDeleted}
                     onImageExportEvent={imageExport.handleImageExportEvent}
                     onLoadResource={isEditing ? editor.loadEditorResource : loadViewerResource}
-                    onLoadVideoThumbnail={isEditing ? editor.loadVideoThumbnail : loadViewerVideoThumbnail}
                     onPickImage={isEditing ? editor.pickAndUploadImage : undefined}
                     onRecordAudio={isEditing ? editor.recordAndUploadAudio : undefined}
                     onReady={async () => {

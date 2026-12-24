@@ -102,4 +102,3 @@ export * from "./client-id";
 export * from "./template-title";
 export * from "./tool-visual-output";
 export * from "./connectors";
-export * from "./legal-notice";

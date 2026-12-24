@@ -1,6 +1,6 @@
 export const noteImportRu = {
   "destinationLoadFailed": "Не удалось загрузить список целевых блокнотов.",
-  "importNotes": "Импорт из файлов и приложений",
+  "importNotes": "Импорт заметок",
   "sourceType": "Источник",
   "fileSources": "Локальные файлы",
   "appSources": "Приложения для заметок",

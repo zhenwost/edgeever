@@ -75,7 +75,7 @@ const createAppFixture = async (envOverrides = {}, { preUpgrade = false } = {}) 
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...(body !== undefined ? { "content-type": "application/json" } : {}),
         },
-        ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+        body: body !== undefined ? JSON.stringify(body) : undefined,
       }),
       customEnv,
       executionContext,

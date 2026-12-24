@@ -45,7 +45,6 @@ type MemoRouteDependencies = {
     input: {
       notebookId: string;
       title?: string;
-      contentJson?: unknown;
       contentMarkdown?: string;
       tags?: string[];
       createdAt?: string;

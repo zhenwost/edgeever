@@ -11,7 +11,6 @@ import {
   type MobileResourceTransferHooks,
 } from "../lib/mobile-attachments";
 import { loadProtectedResourceDataUrl, type ProtectedResourceLoadFailure } from "../lib/mobile-protected-resources";
-import { loadMobileVideoThumbnailDataUrl } from "../lib/mobile-video-thumbnail";
 import { safeDomCall } from "../lib/safe-dom-call";
 import { formatMobileCopy, getMobileCatalog, type MobileLocale } from "../lib/mobile-locale";
 
@@ -24,7 +23,6 @@ type Options = {
   editorRef: MutableRefObject<LocalTiptapEditorRef | null>;
   onLoadFailure: (failure: ProtectedResourceLoadFailure) => void;
   onSelect: (target: MobileResourceTarget) => void;
-  onSelectVideo?: (target: MobileResourceTarget) => void;
   resolvedLocale: MobileLocale;
   resourceCacheRef: MutableRefObject<Map<string, Promise<string | null>>>;
   sessionBaseUrl?: string;
@@ -38,7 +36,6 @@ export const useMobileEditorResourceActions = ({
   editorRef,
   onLoadFailure,
   onSelect,
-  onSelectVideo,
   resolvedLocale,
   resourceCacheRef,
   sessionBaseUrl,
@@ -54,13 +51,6 @@ export const useMobileEditorResourceActions = ({
       token,
     });
   }, [baseUrl, client, onLoadFailure, resourceCacheRef, sessionBaseUrl, token]);
-
-  const loadVideoThumbnail = useCallback((targetJson: string) => {
-    return loadMobileVideoThumbnailDataUrl(client, targetJson, {
-      baseUrl: sessionBaseUrl ?? baseUrl,
-      token,
-    });
-  }, [baseUrl, client, sessionBaseUrl, token]);
 
   const downloadResource = useCallback(async (target: MobileResourceTarget, hooks?: MobileResourceTransferHooks) => {
     if (!client) throw new Error(getMobileCatalog(resolvedLocale).mobile.resources.attachmentUnavailable);
@@ -109,20 +99,5 @@ export const useMobileEditorResourceActions = ({
     if (target) onSelect(target);
   }, [onSelect]);
 
-  const selectVideo = useCallback(async (targetJson: string) => {
-    const target = parseMobileResourceTargetJson(targetJson);
-    if (target && onSelectVideo) onSelectVideo(target);
-  }, [onSelectVideo]);
-
-  return {
-    deleteResource,
-    downloadResource,
-    loadEditorResource,
-    loadVideoThumbnail,
-    openResourceWithApp,
-    renameResource,
-    saveResourceAs,
-    selectResource,
-    selectVideo,
-  };
+  return { deleteResource, downloadResource, loadEditorResource, openResourceWithApp, renameResource, saveResourceAs, selectResource };
 };

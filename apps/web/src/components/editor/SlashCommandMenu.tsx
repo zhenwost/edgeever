@@ -1,5 +1,6 @@
 import { forwardRef, type ComponentType } from "react";
 import { Extension, type Editor, type Range } from "@tiptap/core";
+import { ReactRenderer } from "@tiptap/react";
 import { PluginKey } from "@tiptap/pm/state";
 import Suggestion, { type SuggestionProps } from "@tiptap/suggestion";
 import {
@@ -38,11 +39,7 @@ import {
   CommandShortcut,
   COMMAND_ITEM_STRONG_SELECTED_CLASS_NAME,
 } from "@/components/ui/command";
-import {
-  createSuggestionPopupRenderer,
-  useCommandSuggestionMenu,
-  type CommandSuggestionMenuHandle,
-} from "./command-menu-scroll";
+import { useCommandSuggestionMenu, type CommandSuggestionMenuHandle } from "./command-menu-scroll";
 
 export type SlashCommandId =
   | "ai"
@@ -314,9 +311,27 @@ export const createSlashCommandExtension = ({
       },
       items: ({ query }) => filterSlashCommandItems(createSlashCommandItems(getLabels()), query),
       command: ({ editor, range, props }) => runSlashCommand({ actions, editor, item: props, range }),
-      render: createSuggestionPopupRenderer(SlashCommandMenu, () => ({
-        labels: getLabels(),
-      })),
+      render: () => {
+        let renderer: ReactRenderer<SlashCommandMenuHandle, SlashCommandMenuProps> | null = null;
+        let unmount: (() => void) | null = null;
+        return {
+          onStart: (props) => {
+            renderer = new ReactRenderer(SlashCommandMenu, {
+              editor: props.editor,
+              props: { ...props, labels: getLabels() },
+            });
+            unmount = props.mount(renderer.element);
+          },
+          onUpdate: (props) => renderer?.updateProps({ ...props, labels: getLabels() }),
+          onKeyDown: (props) => renderer?.ref?.onKeyDown(props) ?? false,
+          onExit: () => {
+            unmount?.();
+            renderer?.destroy();
+            unmount = null;
+            renderer = null;
+          },
+        };
+      },
     })];
   },
 });

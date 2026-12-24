@@ -4,7 +4,6 @@ import { clipperErrorMessage } from "./clipper-errors";
 import { getSettings, listNotebooks, type SavedClip } from "./extension";
 import { type GithubRepoFacts } from "./github-repo";
 import { t } from "./i18n";
-import { reportExtensionTelemetry } from "./telemetry";
 import { PLATFORM_MENUS, platformTarget, socialPlatform } from "./platform-clip";
 import { VIDEO_DOCUMENT_PATTERNS } from "./video/patterns";
 import { saveDownloadedImage, saveImageFromMenu } from "./background/image-archive";
@@ -199,13 +198,7 @@ const createClipMenus = () => {
   }
 };
 
-chrome.runtime.onInstalled.addListener(() => {
-  registerClipMenus();
-  void reportExtensionTelemetry();
-});
-chrome.runtime.onStartup?.addListener(() => {
-  void reportExtensionTelemetry();
-});
+chrome.runtime.onInstalled.addListener(registerClipMenus);
 
 chrome.contextMenus?.onClicked.addListener((info: { menuItemId?: string | number; srcUrl?: string; pageUrl?: string; frameUrl?: string; linkUrl?: string; frameId?: number; selectionText?: string }, tab?: { id?: number; url?: string; title?: string }) => {
   if (PLATFORM_MENUS.some((menu) => menu.id === info.menuItemId)) {

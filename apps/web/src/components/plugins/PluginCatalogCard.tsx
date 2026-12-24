@@ -17,10 +17,6 @@ import {
 } from "@/lib/plugins/plugin-stats";
 import type { PluginUpdateInfo } from "@/lib/plugins/plugin-updates";
 import {
-  getUnsupportedExtensionPlatformNoticeKey,
-  isPlatformMismatchErrorMessage,
-} from "@/lib/plugins/plugin-host-helpers";
-import {
   resolveThemeTokens,
   type MarketplaceRevocation,
   type ThemeManifest,
@@ -64,11 +60,6 @@ export const PluginCatalogCard = ({
     version ? `v${version}` : null,
   ].filter(Boolean);
   const themeManifest: ThemeManifest | null = extension?.manifest.type === "theme" ? extension.manifest : null;
-  const platformNoticeKey = extension ? getUnsupportedExtensionPlatformNoticeKey(extension.manifest) : null;
-  const platformNotice = platformNoticeKey ? t(platformNoticeKey) : null;
-  const visibleError = extension?.error && !(platformNotice && isPlatformMismatchErrorMessage(extension.error))
-    ? extension.error
-    : null;
   const themeSwatches = themeManifest
     ? (() => {
       const previewMode = themeManifest.modes.includes("light") ? "light" : "dark";
@@ -206,18 +197,9 @@ export const PluginCatalogCard = ({
         <div role="status" className="mt-2 line-clamp-2 text-xs leading-5 text-rose-700">
           {t("plugins.marketplace.revoked", { reason: revocation.reason })}
         </div>
-      ) : (
-        <>
-          {platformNotice ? (
-            <div role="status" className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">
-              {platformNotice}
-            </div>
-          ) : null}
-          {visibleError ? (
-            <div className="mt-2 line-clamp-2 text-xs leading-5 text-rose-600">{visibleError}</div>
-          ) : null}
-        </>
-      )}
+      ) : extension?.error ? (
+        <div className="mt-2 line-clamp-2 text-xs leading-5 text-rose-600">{extension.error}</div>
+      ) : null}
     </article>
   );
 };

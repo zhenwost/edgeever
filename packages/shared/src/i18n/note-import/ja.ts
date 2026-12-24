@@ -1,6 +1,6 @@
 export const noteImportJa = {
   "destinationLoadFailed": "インポート先のノートブックを読み込めませんでした。",
-  "importNotes": "ローカルや外部からインポート",
+  "importNotes": "ノートをインポート",
   "sourceType": "インポート元",
   "fileSources": "ローカルファイル",
   "appSources": "ノートアプリ",

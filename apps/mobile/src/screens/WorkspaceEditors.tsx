@@ -433,7 +433,6 @@ export const CreateMemoModal = ({
       const response = await client.createMemo({
         notebookId: targetNotebookIdRef.current,
         title: titleRef.current.trim() || DEFAULT_MEMO_TITLE,
-        contentJson: contentJsonRef.current,
         contentMarkdown: contentMarkdownRef.current.trim(),
         tags: parseTags(tagsTextRef.current),
       });
@@ -454,7 +453,6 @@ export const CreateMemoModal = ({
     const response = await client.createMemo({
       notebookId: targetNotebookIdRef.current,
       title: titleRef.current.trim() || DEFAULT_MEMO_TITLE,
-      contentJson: contentJsonRef.current,
       contentMarkdown: contentMarkdownRef.current.trim(),
       tags: parseTags(tagsTextRef.current),
     });
@@ -812,12 +810,10 @@ export const CreateMemoModal = ({
     deleteResource,
     downloadResource,
     loadEditorResource,
-    loadVideoThumbnail,
     openResourceWithApp,
     renameResource,
     saveResourceAs,
     selectResource,
-    selectVideo,
   } = useMobileEditorResourceActions({
     baseUrl,
     canMutate: canMutateEditorResource,
@@ -825,7 +821,6 @@ export const CreateMemoModal = ({
     editorRef,
     onLoadFailure: imageLoadFailureNotifier,
     onSelect: setResourceTarget,
-    onSelectVideo: setVideoTarget,
     resolvedLocale,
     resourceCacheRef: resourceDataUrlCacheRef,
     sessionBaseUrl: session?.baseUrl,
@@ -865,9 +860,7 @@ export const CreateMemoModal = ({
       onAiCancel={cancelSelectionAi}
       onAiRequest={requestSelectionAi}
       onResourcePress={selectResource}
-      onVideoPreview={selectVideo}
       onLoadResource={loadEditorResource}
-      onLoadVideoThumbnail={loadVideoThumbnail}
       onPickImage={pickAndUploadImage}
       onRecordAudio={recordAndUploadAudio}
       onReady={async (elapsedMs) => {
@@ -882,7 +875,7 @@ export const CreateMemoModal = ({
       locale={resolvedLocale}
       theme={resolvedTheme}
     />
-  ) : null), [aiPromptsJson, baseUrl, cancelSelectionAi, draftLoaded, editorStartup.attempt, loadEditorResource, loadVideoThumbnail, pushBodyToEditor, requestSelectionAi, resolvedLocale, resolvedTheme, scheduleBodyKeyboard, selectResource, selectVideo]);
+  ) : null), [aiPromptsJson, baseUrl, cancelSelectionAi, draftLoaded, editorStartup.attempt, loadEditorResource, pushBodyToEditor, requestSelectionAi, resolvedLocale, resolvedTheme, scheduleBodyKeyboard, selectResource]);
 
   return (
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={styles.createMemoSafeArea}>

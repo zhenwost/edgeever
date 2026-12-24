@@ -186,7 +186,6 @@ actor APIClient {
         notebookId: String,
         title: String?,
         contentMarkdown: String?,
-        contentJson: JSONValue? = nil,
         tags: [String]?,
         createdAt: String? = nil,
         updatedAt: String? = nil
@@ -195,7 +194,6 @@ actor APIClient {
             var notebookId: String
             var title: String?
             var contentMarkdown: String?
-            var contentJson: JSONValue?
             var tags: [String]?
             var createdAt: String?
             var updatedAt: String?
@@ -207,7 +205,6 @@ actor APIClient {
                 notebookId: notebookId,
                 title: title,
                 contentMarkdown: contentMarkdown,
-                contentJson: contentJson,
                 tags: tags,
                 createdAt: createdAt,
                 updatedAt: updatedAt

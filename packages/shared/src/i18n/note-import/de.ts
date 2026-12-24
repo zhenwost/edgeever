@@ -1,6 +1,6 @@
 export const noteImportDe = {
   "destinationLoadFailed": "Die Zielnotizbücher konnten nicht geladen werden.",
-  "importNotes": "Aus Dateien oder Apps importieren",
+  "importNotes": "Notizen importieren",
   "sourceType": "Quelle",
   "fileSources": "Lokale Dateien",
   "appSources": "Notiz-Apps",

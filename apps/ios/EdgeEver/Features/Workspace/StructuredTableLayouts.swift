@@ -134,26 +134,23 @@ struct StructuredTableGridView: View {
                     )
 
                     if hasScrollCols {
-                        // Overlay on a flexible clear spacer so wide scroll columns never expand the parent width.
-                        Color.clear
-                            .frame(minWidth: 0, maxWidth: .infinity, minHeight: headerHeight, maxHeight: headerHeight)
-                            .overlay(alignment: .leading) {
-                                HStack(spacing: 0) {
-                                    ForEach(spec.scrollFields) { field in
-                                        headerCell(
-                                            title: field.name,
-                                            field: field,
-                                            width: spec.widths[field.id] ?? 120,
-                                            isFrozen: false,
-                                            hasRightDivider: true
-                                        )
-                                    }
+                        ZStack(alignment: .leading) {
+                            HStack(spacing: 0) {
+                                ForEach(spec.scrollFields) { field in
+                                    headerCell(
+                                        title: field.name,
+                                        field: field,
+                                        width: spec.widths[field.id] ?? 120,
+                                        isFrozen: false,
+                                        hasRightDivider: true
+                                    )
                                 }
-                                .frame(width: spec.totalScrollWidth, height: headerHeight, alignment: .leading)
-                                .offset(x: -hOffset)
-                                .allowsHitTesting(false)
                             }
-                            .clipped()
+                            .frame(width: spec.totalScrollWidth, alignment: .leading)
+                            .offset(x: -hOffset)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .clipped()
                     }
                 }
                 .frame(height: headerHeight)
@@ -234,7 +231,6 @@ struct StructuredTableGridView: View {
                                     )
                                 }
                                 .coordinateSpace(name: "structuredTableHScroll")
-                                .frame(minWidth: 0, maxWidth: .infinity)
                                 .onPreferenceChange(StructuredTableHScrollOffsetKey.self) { next in
                                     if abs(next - hOffset) > 0.25 {
                                         hOffset = next
@@ -267,7 +263,6 @@ struct StructuredTableGridView: View {
                     .padding(.bottom, 86)
                 }
             }
-            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             .background(AppTheme.card)
         }
     }

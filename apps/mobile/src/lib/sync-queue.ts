@@ -14,7 +14,6 @@ import {
   type MemoDetail,
   type SyncQueueSummary,
   type SyncRunResult,
-  type TiptapDoc,
 } from "@edgeever/shared/mobile-native";
 import { readMobileMemoDraft } from "./mobile-drafts";
 
@@ -26,7 +25,6 @@ export type MobileMemoUpdateSyncPayload = {
   expectedRevision: number;
   expectedContentHash: string;
   title: string;
-  contentJson?: TiptapDoc;
   contentMarkdown: string;
   notebookId: string;
   tags: string[];
@@ -35,7 +33,6 @@ export type MobileMemoUpdateSyncPayload = {
 export type MobileMemoCreateSyncPayload = {
   memoId: string;
   title: string;
-  contentJson?: TiptapDoc;
   contentMarkdown: string;
   notebookId: string;
   tags: string[];
@@ -111,7 +108,6 @@ export const queueMobileMemoUpdate = async (scope: string, payload: MobileMemoUp
         payload: {
           ...pendingCreate.payload,
           title: payload.title,
-          ...(payload.contentJson !== undefined ? { contentJson: payload.contentJson } : {}),
           contentMarkdown: payload.contentMarkdown,
           notebookId: payload.notebookId,
           tags: payload.tags,
@@ -394,7 +390,6 @@ const syncMobileQueueItem = async (client: ReturnType<typeof createMobileEdgeEve
     const response = await client.createMemo({
       notebookId: item.payload.notebookId,
       title: item.payload.title,
-      ...(item.payload.contentJson !== undefined ? { contentJson: item.payload.contentJson } : {}),
       contentMarkdown: item.payload.contentMarkdown,
       tags: item.payload.tags,
       createdAt: item.payload.createdAt,
@@ -417,7 +412,6 @@ const syncMobileQueueItem = async (client: ReturnType<typeof createMobileEdgeEve
     expectedContentHash: item.payload.expectedContentHash,
     editSessionId: editSession.id,
     title: item.payload.title,
-    ...(item.payload.contentJson !== undefined ? { contentJson: item.payload.contentJson } : {}),
     contentMarkdown: item.payload.contentMarkdown,
     notebookId: item.payload.notebookId,
     tags: item.payload.tags,
@@ -520,7 +514,7 @@ const promoteQueuedMemoCreate = async (
       return items;
     }
     const now = new Date().toISOString();
-    const contentJson = current.payload.contentJson ?? markdownToDoc(current.payload.contentMarkdown);
+    const contentJson = markdownToDoc(current.payload.contentMarkdown);
     const contentText = docToText(contentJson);
     // Preserve newer local edits on the remapped mirror row while keeping the
     // server's authoritative id, revision, and contentHash for the follow-up update.
@@ -545,7 +539,6 @@ const promoteQueuedMemoCreate = async (
         expectedRevision: memo.revision,
         expectedContentHash: memo.contentHash,
         title: current.payload.title,
-        contentJson,
         contentMarkdown: current.payload.contentMarkdown,
         notebookId: current.payload.notebookId,
         tags: current.payload.tags,
